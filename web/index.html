@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Les derniers glaciers des Pyrénées — 3D 1850 → 2050</title>
+  <meta name="description" content="Le recul des glaciers des Pyrénées (Aneto, Mont Perdu, Ossoue, Maladeta) reconstruit en 3D de 1850 à 2050 à partir des MNT de l'IGN et des relevés scientifiques publiés.">
+  <meta name="theme-color" content="#0e1a26">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Les derniers glaciers des Pyrénées — 1850 → 2050">
+  <meta property="og:description" content="2 060 ha de glace en 1850, 143 ha en 2023, plus aucun glacier vers 2034. Explorez le recul en 3D.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="modulepreload" href="build/app.js">
+  <link rel="preload" href="data/glaciers.json" as="fetch" crossorigin>
+</head>
+<body>
+  <a class="skip" href="#panel" data-t="figures">Chiffres clés</a>
+  <header class="top">
+    <div class="brand">
+      <h1 data-t="title">Les derniers glaciers des Pyrénées</h1>
+      <p class="sub" data-t="subtitle">1850 → 2050, reconstruits en 3D à partir des relevés publiés</p>
+    </div>
+    <nav class="nav" aria-label="Pages">
+      <a href="chiffres.html" data-t="figures">Chiffres clés</a>
+      <a href="presse.html" data-t="embed">Module presse</a>
+      <a href="sources.html" data-t="sources">Sources et méthode</a>
+      <span class="langs" role="group" aria-label="Langue / Language / Idioma">
+        <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      </span>
+    </nav>
+  </header>
+
+  <main>
+    <div id="stage" class="stage" aria-busy="true">
+      <canvas id="view" tabindex="0" role="img" aria-label="Vue 3D"></canvas>
+      <div id="labels" class="labels"></div>
+      <div id="split" class="split" role="slider" tabindex="0" aria-label="Séparation avant / après" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50" hidden>
+        <span class="split-tag l" id="split-label-l">1850</span><span class="split-tag r" id="split-label-r">2024</span>
+      </div>
+      <p id="loading" class="loading" data-t="loading" role="status">Chargement du relief…</p>
+      <p id="nogl" class="nogl" data-t="noWebgl" hidden>Votre navigateur ne permet pas l'affichage 3D (WebGL 2).</p>
+      <div id="legend" class="legend" data-mode="ice" aria-hidden="true">
+        <span id="legend-title">Épaisseur de glace</span>
+        <span class="ramp"></span>
+        <span class="ticks"><span>0</span><span>40 m</span><span>80 m</span></span>
+      </div>
+    </div>
+
+    <aside id="panel" class="panel" aria-labelledby="g-name">
+      <div class="picker-wrap">
+        <p class="eyebrow" id="choose-label" data-t="choose">Choisir un glacier</p>
+        <div id="picker" class="picker" role="radiogroup" aria-labelledby="choose-label"></div>
+      </div>
+      <section class="stats" aria-live="polite">
+        <h2 id="g-name">Glacier de l'Aneto</h2>
+        <p id="g-peak" class="peak"></p>
+        <dl class="kpis">
+          <div class="kpi big"><dt data-t="area">Surface</dt><dd id="s-area">—</dd></div>
+          <div class="kpi loss"><dt id="s-loss-label">perdus depuis 1850</dt><dd id="s-loss">—</dd></div>
+          <div class="kpi"><dt data-t="thickness">Épaisseur moyenne</dt><dd id="s-thk">—</dd></div>
+        </dl>
+        <p class="status"><span id="s-status" class="chip" data-kind="mesure"></span></p>
+        <p id="s-source" class="source"></p>
+        <p id="s-note" class="note"></p>
+        <p id="s-ext" class="ext"></p>
+        <div id="spark" class="spark-box"></div>
+      </section>
+      <section class="controls" aria-label="Options">
+        <div class="toggles">
+          <button type="button" id="mode-loss" class="tog" aria-pressed="false" data-t="modeLoss">Épaisseur perdue</button>
+          <button type="button" id="ghost" class="tog" aria-pressed="true" data-t="ghost">Fantôme de 1850</button>
+          <button type="button" id="compare" class="tog" aria-pressed="false" data-t="compare">Avant / après</button>
+          <button type="button" id="cinema" class="tog" aria-pressed="false"><span id="cinema-label">Survol cinématique</span></button>
+        </div>
+        <div id="compare-year-row" class="row" hidden>
+          <label for="yearB"><span data-t="compareLeft">Gauche</span> : <output id="yearB-out">1850</output></label>
+          <input id="yearB" type="range" min="1850" max="2050" step="1" value="1850">
+        </div>
+        <div id="scen-row" class="row">
+          <label for="scenario" data-t="scenario">Scénario</label>
+          <select id="scenario"></select>
+        </div>
+        <p class="model" data-t="model">Reconstruction 3D illustrative.</p>
+        <p id="range-line" class="range-line"></p>
+        <p class="share-row"><button type="button" id="share" class="link-btn" data-t="share">Partager</button> <span id="share-msg" role="status"></span></p>
+        <p class="kbd" data-t="keyboard">Clavier : ← → changer d'année, Espace lecture/pause, 1-5 choisir un glacier</p>
+      </section>
+    </aside>
+
+    <div class="timeline">
+      <button type="button" id="play" class="play" data-state="play" aria-label="Lecture"><span aria-hidden="true"></span></button>
+      <div class="track">
+        <svg id="ticks" class="ticks-svg" aria-hidden="true" width="100%" height="14"></svg>
+        <label for="year" class="visually-hidden" data-t="year">Année</label>
+        <input id="year" type="range" min="1850" max="2050" step="1" value="2024">
+        <div class="scale" aria-hidden="true"><span>1850</span><span>1900</span><span>1950</span><span>2000</span><span>2050</span></div>
+      </div>
+      <output id="year-out" class="year-out" for="year" aria-hidden="true">2024</output>
+    </div>
+  </main>
+  <noscript><p class="nojs">Cette page nécessite JavaScript pour la 3D. Les chiffres sont disponibles sur <a href="chiffres.html">la page des chiffres clés</a>.</p></noscript>
+  <script type="module" src="build/app.js"></script>
+</body>
+</html>

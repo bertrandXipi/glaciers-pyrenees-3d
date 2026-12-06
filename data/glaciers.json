@@ -1,0 +1,696 @@
+{
+  "_doc": "Jeu de données de référence du projet. Chaque valeur porte son statut et sa source. status : mesure = valeur publiée telle quelle ; derive = calculée à partir de pourcentages ou de bilans publiés ; estimation = estimation du projet (méthode dans 'note') ; projection = projection publiée ; projection_estimee = prolongation par le projet d'une projection publiée. Surfaces en hectares (1 ha = 0,01 km²), épaisseurs moyennes en mètres de glace.",
+  "sources": {
+    "rico2017": {
+      "cite": "Rico I., Izagirre E., Serrano E., López-Moreno J.I. (2017). Current glacier area in the Pyrenees: an updated assessment 2016. Pirineos, 172, e029.",
+      "doi": "10.3989/Pirineos.2017.172004",
+      "url": "https://pirineos.revistas.csic.es/index.php/pirineos/article/view/281",
+      "licence": "CC BY 4.0",
+      "note": "Tableau 1 : surfaces par massif (1850) et par glacier (1984, 2008, 2016). Valeurs 1850 d'après René (2013), 1984 d'après Serrat & Ventura (1993) et Arenillas Parra et al. (2008)."
+    },
+    "marti2015": {
+      "cite": "Marti R., Gascoin S., Houet T., Ribière O., Laffly D., Condom T., Monnier S., Schmutz M., Camerlynck C., Tihay J.P., Soubeyroux J.M., René P. (2015). Evolution of Ossoue Glacier (French Pyrenees) since the end of the Little Ice Age. The Cryosphere, 9, 1773–1795.",
+      "doi": "10.5194/tc-9-1773-2015",
+      "url": "https://tc.copernicus.org/articles/9/1773/2015/",
+      "licence": "CC BY 3.0"
+    },
+    "lopezmoreno2016": {
+      "cite": "López-Moreno J.I., Revuelto J., Rico I., Chueca-Cía J., Julián A., Serreta A., Serrano E., Vicente-Serrano S.M., Azorín-Molina C., Alonso-González E., García-Ruiz J.M. (2016). Thinning of the Monte Perdido Glacier in the Spanish Pyrenees since 1981. The Cryosphere, 10, 681–694.",
+      "doi": "10.5194/tc-10-681-2016",
+      "url": "https://tc.copernicus.org/articles/10/681/2016/",
+      "licence": "CC BY 3.0"
+    },
+    "vidaller2023": {
+      "cite": "Vidaller I., Izagirre E., del Rio L.M., Alonso-González E., Rojas-Heredia F., Serrano E., Moreno A., López-Moreno J.I., Revuelto J. (2023). The Aneto glacier's (Central Pyrenees) evolution from 1981 to 2022: ice loss observed from historic aerial image photogrammetry and remote sensing techniques. The Cryosphere, 17, 3177–3192.",
+      "doi": "10.5194/tc-17-3177-2023",
+      "url": "https://tc.copernicus.org/articles/17/3177/2023/",
+      "licence": "CC BY 4.0"
+    },
+    "lopezmoreno2025": {
+      "cite": "López-Moreno J.I., Revuelto J., Izagirre E., Alonso-González E., Vidaller I., Bonsoms J. (2025). No hope for Pyrenean glaciers. Annals of Glaciology, 66.",
+      "doi": "10.1017/aog.2025.10015",
+      "url": "https://doi.org/10.1017/aog.2025.10015",
+      "licence": "CC BY 4.0",
+      "note": "Surfaces 2024 (introduction : Aneto 0,34 km², Monte Perdido 0,27 km², Ossoue 0,22 km² ; le résumé donne 0,22 km² pour Monte Perdido), épaisseurs moyennes oct. 2024, amincissement 2011–2024, projections 2030 (RCP4.5 et « perte engagée ») et 2034 avec le modèle IGM."
+    },
+    "vidaller2021": {
+      "cite": "Vidaller I., Revuelto J., Izagirre E., Rojas-Heredia F., Alonso-González E., Gascoin S., René P., Berthier E., Rico I., Moreno A., Serrano E., Serreta A., López-Moreno J.I. (2021). Toward an ice-free mountain range: Demise of Pyrenean glaciers during 2011–2020. Geophysical Research Letters, 48, e2021GL094339.",
+      "doi": "10.1029/2021GL094339",
+      "url": "https://doi.org/10.1029/2021GL094339",
+      "licence": "CC BY-NC-ND 4.0 (article) — chiffres cités via vidaller2023 et lopezmoreno2025"
+    },
+    "izagirre2024": {
+      "cite": "Izagirre E. and 10 others (2024a). Pyrenean glaciers are disappearing fast: State of the glaciers after the extreme mass losses in 2022 and 2023. Regional Environmental Change, 24, 172.",
+      "doi": "10.1007/s10113-024-02333-1",
+      "url": "https://doi.org/10.1007/s10113-024-02333-1",
+      "licence": "chiffre cité via lopezmoreno2025",
+      "note": "Fin 2023 : 15 corps de glace, 143,2 ha (cité par López-Moreno et al. 2025). Référence relevée dans la bibliographie de López-Moreno et al. 2025 ; article non relu directement."
+    },
+    "projet": {
+      "cite": "Estimation du projet glaciers-pyrenees-3d (méthode documentée dans la note de chaque valeur et dans SOURCES.md).",
+      "licence": "CC BY 4.0 (ce dépôt)"
+    }
+  },
+  "range": {
+    "name": "Pyrénées (tous glaciers)",
+    "series": [
+      {
+        "year": 1850,
+        "area_ha": 2060,
+        "count": 52,
+        "status": "mesure",
+        "source": "rico2017"
+      },
+      {
+        "year": 1984,
+        "area_ha": 810.33,
+        "count": 39,
+        "status": "mesure",
+        "source": "rico2017"
+      },
+      {
+        "year": 2008,
+        "area_ha": 306.5,
+        "count": 22,
+        "status": "mesure",
+        "source": "rico2017"
+      },
+      {
+        "year": 2011,
+        "area_ha": 302,
+        "count": 27,
+        "status": "mesure",
+        "source": "lopezmoreno2025",
+        "note": "27 corps de glace, 3,02 km² (Vidaller et al. 2021, cité)."
+      },
+      {
+        "year": 2016,
+        "area_ha": 242.06,
+        "count": 19,
+        "status": "mesure",
+        "source": "rico2017"
+      },
+      {
+        "year": 2020,
+        "area_ha": 232,
+        "count": 21,
+        "status": "mesure",
+        "source": "vidaller2023",
+        "note": "21 glaciers, 232 ha (Vidaller et al. 2021, cité par Vidaller et al. 2023). López-Moreno et al. 2025 citent 24 corps de glace et 2,38 km² pour la même source."
+      },
+      {
+        "year": 2023,
+        "area_ha": 143.2,
+        "count": 15,
+        "status": "mesure",
+        "source": "izagirre2024",
+        "note": "15 corps de glace fin 2023, cité par López-Moreno et al. 2025."
+      },
+      {
+        "year": 2034,
+        "area_ha": 0,
+        "count": 0,
+        "status": "projection",
+        "source": "lopezmoreno2025",
+        "note": "« by 2034 the Pyrenees will be ice-free » : il ne resterait que des plaques de glace morte (< 2 ha) sur l'Aneto."
+      }
+    ]
+  },
+  "scenes": {
+    "aneto-maladeta": {
+      "name": {
+        "fr": "Massif de la Maladeta",
+        "en": "Maladeta massif",
+        "es": "Macizo de la Maladeta"
+      },
+      "center": [
+        42.642,
+        0.647
+      ],
+      "size_m": 4800,
+      "dem_ref_year": 2011,
+      "glaciers": [
+        "aneto",
+        "maladeta"
+      ],
+      "dem_priority": [
+        "ign_es",
+        "lidarhd",
+        "rgealti",
+        "terrarium"
+      ],
+      "dem_ref_note": "MDT05 IGN España issu de la 1re couverture PNOA-LiDAR (2010-2011 en Aragon) : année de référence 2011."
+    },
+    "monte-perdido": {
+      "name": {
+        "fr": "Mont Perdu",
+        "en": "Monte Perdido",
+        "es": "Monte Perdido"
+      },
+      "center": [
+        42.682,
+        0.033
+      ],
+      "size_m": 4200,
+      "dem_ref_year": 2011,
+      "glaciers": [
+        "monte-perdido"
+      ],
+      "dem_priority": [
+        "ign_es",
+        "lidarhd",
+        "rgealti",
+        "terrarium"
+      ],
+      "dem_ref_note": "MDT05 IGN España issu de la 1re couverture PNOA-LiDAR (2010-2011 en Aragon) : année de référence 2011."
+    },
+    "vignemale": {
+      "name": {
+        "fr": "Vignemale",
+        "en": "Vignemale",
+        "es": "Viñamala"
+      },
+      "center": [
+        42.773,
+        -0.14
+      ],
+      "size_m": 4200,
+      "dem_ref_year": 2022,
+      "glaciers": [
+        "ossoue",
+        "oulettes"
+      ],
+      "dem_priority": [
+        "lidarhd",
+        "ign_es",
+        "rgealti",
+        "terrarium"
+      ],
+      "dem_ref_note": "LiDAR HD IGN (campagne Pyrénées, ~2021-2023) : année de référence 2022 retenue (estimation)."
+    }
+  },
+  "glaciers": {
+    "aneto": {
+      "name": {
+        "fr": "Glacier de l'Aneto",
+        "en": "Aneto Glacier",
+        "es": "Glaciar del Aneto"
+      },
+      "short": "Aneto",
+      "country": "ES",
+      "peak": {
+        "fr": "Aneto, 3 404 m — point culminant des Pyrénées",
+        "en": "Aneto, 3,404 m — highest summit of the Pyrenees",
+        "es": "Aneto, 3.404 m — techo de los Pirineos"
+      },
+      "osm_ways": [
+        49571192
+      ],
+      "scene": "aneto-maladeta",
+      "series": [
+        {
+          "year": 1850,
+          "area_ha": 296,
+          "thk_m": 45,
+          "status": "estimation",
+          "source": "projet",
+          "note": "Surface : 610 ha du massif Maladeta-Aneto en 1850 (Rico et al. 2017) × part de l'Aneto dans le massif en 1984 (132/272). Épaisseur : estimation."
+        },
+        {
+          "year": 1981,
+          "area_ha": 135.7,
+          "thk_m": 32.9,
+          "status": "mesure",
+          "source": "vidaller2023"
+        },
+        {
+          "year": 2008,
+          "area_ha": 69,
+          "status": "mesure",
+          "source": "rico2017"
+        },
+        {
+          "year": 2011,
+          "area_ha": 69.3,
+          "thk_m": 19.2,
+          "status": "mesure",
+          "source": "vidaller2023"
+        },
+        {
+          "year": 2016,
+          "area_ha": 56.1,
+          "status": "mesure",
+          "source": "rico2017"
+        },
+        {
+          "year": 2020,
+          "area_ha": 52.0,
+          "thk_m": 15.0,
+          "status": "mesure",
+          "source": "vidaller2023",
+          "note": "Corps principal 47,8 ha + corps secondaire 4,2 ha (séparés depuis 2015-2016)."
+        },
+        {
+          "year": 2022,
+          "area_ha": 48.1,
+          "thk_m": 11.9,
+          "status": "mesure",
+          "source": "vidaller2023",
+          "note": "Front remonté de 2 828 m (1981) à 3 026 m (2022)."
+        },
+        {
+          "year": 2024,
+          "area_ha": 34,
+          "thk_m": 11.6,
+          "status": "mesure",
+          "source": "lopezmoreno2025"
+        },
+        {
+          "year": 2030,
+          "area_ha": 6,
+          "thk_m": 13.8,
+          "scenario": "rcp45",
+          "status": "projection",
+          "source": "lopezmoreno2025",
+          "note": "79 % du volume 2024 fondu ; épaisseur moyenne = volume restant / surface (calcul du projet)."
+        },
+        {
+          "year": 2030,
+          "area_ha": 12,
+          "thk_m": 14.1,
+          "scenario": "engage",
+          "status": "projection",
+          "source": "lopezmoreno2025",
+          "note": "Scénario « perte engagée » (climat 2010-2020 répété) : 57 % du volume fondu."
+        },
+        {
+          "year": 2034,
+          "area_ha": 1.5,
+          "thk_m": 4,
+          "status": "projection",
+          "source": "lopezmoreno2025",
+          "note": "Plaques de glace morte < 2 ha au total, aucune > 1 ha. Épaisseur : estimation."
+        },
+        {
+          "year": 2040,
+          "area_ha": 0,
+          "thk_m": 0,
+          "status": "projection_estimee",
+          "source": "projet"
+        },
+        {
+          "year": 2050,
+          "area_ha": 0,
+          "thk_m": 0,
+          "status": "projection_estimee",
+          "source": "projet"
+        }
+      ]
+    },
+    "maladeta": {
+      "name": {
+        "fr": "Glacier de la Maladeta",
+        "en": "Maladeta Glacier",
+        "es": "Glaciar de la Maladeta"
+      },
+      "short": "Maladeta",
+      "country": "ES",
+      "peak": {
+        "fr": "Pic de la Maladeta, 3 308 m",
+        "en": "Maladeta peak, 3,308 m",
+        "es": "Pico Maladeta, 3.308 m"
+      },
+      "osm_ways": [
+        231864676
+      ],
+      "scene": "aneto-maladeta",
+      "series": [
+        {
+          "year": 1850,
+          "area_ha": 135,
+          "thk_m": 40,
+          "status": "estimation",
+          "source": "projet",
+          "note": "610 ha du massif en 1850 × part de la Maladeta en 1984 (60/272). Épaisseur : estimation."
+        },
+        {
+          "year": 1984,
+          "area_ha": 60,
+          "thk_m": 30,
+          "status": "mesure",
+          "source": "rico2017",
+          "note": "Surface mesurée ; épaisseur : estimation du projet."
+        },
+        {
+          "year": 2008,
+          "area_ha": 33,
+          "status": "mesure",
+          "source": "rico2017"
+        },
+        {
+          "year": 2016,
+          "area_ha": 29.38,
+          "thk_m": 18,
+          "status": "mesure",
+          "source": "rico2017",
+          "note": "Surface mesurée ; épaisseur : estimation du projet."
+        },
+        {
+          "year": 2024,
+          "area_ha": 18,
+          "thk_m": 12,
+          "status": "estimation",
+          "source": "projet",
+          "note": "Même rythme relatif que l'Aneto entre 2016 et 2024 (34/56,1)."
+        },
+        {
+          "year": 2030,
+          "area_ha": 3,
+          "thk_m": 8,
+          "status": "projection_estimee",
+          "source": "projet",
+          "note": "Aucune projection publiée pour ce glacier : alignée sur les trois grands glaciers modélisés par López-Moreno et al. 2025."
+        },
+        {
+          "year": 2034,
+          "area_ha": 0,
+          "thk_m": 0,
+          "status": "projection_estimee",
+          "source": "projet"
+        },
+        {
+          "year": 2050,
+          "area_ha": 0,
+          "thk_m": 0,
+          "status": "projection_estimee",
+          "source": "projet"
+        }
+      ]
+    },
+    "monte-perdido": {
+      "name": {
+        "fr": "Glacier du Mont Perdu",
+        "en": "Monte Perdido Glacier",
+        "es": "Glaciar de Monte Perdido"
+      },
+      "short": "Mont Perdu",
+      "country": "ES",
+      "peak": {
+        "fr": "Mont Perdu, 3 355 m — Pyrénées-Mont Perdu, patrimoine mondial UNESCO",
+        "en": "Monte Perdido, 3,355 m — Pyrénées-Mont Perdu UNESCO World Heritage site",
+        "es": "Monte Perdido, 3.355 m — Patrimonio Mundial Pirineos-Monte Perdido"
+      },
+      "osm_ways": [
+        49571190,
+        236133640
+      ],
+      "scene": "monte-perdido",
+      "series": [
+        {
+          "year": 1850,
+          "area_ha": 132,
+          "thk_m": 60,
+          "status": "estimation",
+          "source": "projet",
+          "note": "455 ha du massif Gavarnie-Mont Perdu en 1850 (Rico et al. 2017) × part du Mont Perdu en 1984 (48/165). Épaisseur : estimation."
+        },
+        {
+          "year": 1981,
+          "area_ha": 48.4,
+          "thk_m": 48,
+          "status": "mesure",
+          "source": "lopezmoreno2016",
+          "note": "Surface mesurée (glaciers supérieur + inférieur). Épaisseur dérivée : épaisseur 2024 + amincissements publiés 2011-2024 (15,8 m), 1999-2010 (8,98 m) et 1981-1999 (8,35 m)."
+        },
+        {
+          "year": 1999,
+          "area_ha": 43.9,
+          "thk_m": 39.8,
+          "status": "mesure",
+          "source": "lopezmoreno2016",
+          "note": "Épaisseur dérivée (voir 1981)."
+        },
+        {
+          "year": 2006,
+          "area_ha": 38.5,
+          "status": "mesure",
+          "source": "lopezmoreno2016"
+        },
+        {
+          "year": 2011,
+          "area_ha": 38.2,
+          "thk_m": 30.8,
+          "status": "derive",
+          "source": "projet",
+          "note": "Surface interpolée entre 2006 (38,5) et 2016 (37,77). Épaisseur = 15,0 m (2024) + 15,8 m d'amincissement 2011-2024 (López-Moreno et al. 2025)."
+        },
+        {
+          "year": 2016,
+          "area_ha": 37.77,
+          "status": "mesure",
+          "source": "rico2017"
+        },
+        {
+          "year": 2024,
+          "area_ha": 27,
+          "thk_m": 15.0,
+          "status": "mesure",
+          "source": "lopezmoreno2025"
+        },
+        {
+          "year": 2030,
+          "area_ha": 1,
+          "thk_m": 14,
+          "scenario": "rcp45",
+          "status": "projection",
+          "source": "lopezmoreno2025",
+          "note": "94 % du volume fondu."
+        },
+        {
+          "year": 2030,
+          "area_ha": 5,
+          "thk_m": 13,
+          "scenario": "engage",
+          "status": "projection",
+          "source": "lopezmoreno2025",
+          "note": "83 % du volume fondu."
+        },
+        {
+          "year": 2034,
+          "area_ha": 0,
+          "thk_m": 0,
+          "status": "projection",
+          "source": "lopezmoreno2025",
+          "note": "« little or no remaining ice »."
+        },
+        {
+          "year": 2050,
+          "area_ha": 0,
+          "thk_m": 0,
+          "status": "projection_estimee",
+          "source": "projet"
+        }
+      ]
+    },
+    "ossoue": {
+      "name": {
+        "fr": "Glacier d'Ossoue",
+        "en": "Ossoue Glacier",
+        "es": "Glaciar de Ossoue"
+      },
+      "short": "Ossoue",
+      "country": "FR",
+      "peak": {
+        "fr": "Vignemale, 3 298 m — plus grand glacier français des Pyrénées",
+        "en": "Vignemale, 3,298 m — largest French glacier of the Pyrenees",
+        "es": "Viñamala, 3.298 m — mayor glaciar francés de los Pirineos"
+      },
+      "osm_ways": [
+        179645762
+      ],
+      "scene": "vignemale",
+      "series": [
+        {
+          "year": 1850,
+          "area_ha": 112.6,
+          "thk_m": 75,
+          "status": "mesure",
+          "source": "marti2015",
+          "note": "Surface d'après les moraines (112,6 ± 10 ha). Épaisseur : estimation du projet."
+        },
+        {
+          "year": 1924,
+          "area_ha": 90,
+          "thk_m": 70,
+          "status": "derive",
+          "source": "marti2015",
+          "note": "−20 % de surface entre la fin du PAG et 1924. Épaisseur : estimation."
+        },
+        {
+          "year": 1948,
+          "area_ha": 78.8,
+          "thk_m": 52,
+          "status": "derive",
+          "source": "marti2015",
+          "note": "−10 % (de la surface du PAG) sur 1924-1948 ; bilan −34,1 m e.e. Épaisseur : estimation."
+        },
+        {
+          "year": 1983,
+          "area_ha": 75.4,
+          "thk_m": 55,
+          "status": "derive",
+          "source": "marti2015",
+          "note": "−3 % sur 1948-1983, seule période de bilan positif (+4,8 m e.e.). Épaisseur : estimation."
+        },
+        {
+          "year": 2002,
+          "area_ha": 56.3,
+          "thk_m": 44,
+          "status": "derive",
+          "source": "marti2015",
+          "note": "−17 % sur 1983-2002 ; « moins de 50 % de la surface du PAG au début des années 2000 »."
+        },
+        {
+          "year": 2008,
+          "area_ha": 46,
+          "status": "mesure",
+          "source": "rico2017"
+        },
+        {
+          "year": 2011,
+          "area_ha": 45,
+          "thk_m": 36.1,
+          "status": "mesure",
+          "source": "marti2015",
+          "note": "Épaisseur dérivée : 15,1 m (2024) + 21 m d'amincissement 2011-2024 (López-Moreno et al. 2025)."
+        },
+        {
+          "year": 2016,
+          "area_ha": 37.22,
+          "status": "mesure",
+          "source": "rico2017"
+        },
+        {
+          "year": 2024,
+          "area_ha": 22,
+          "thk_m": 15.1,
+          "status": "mesure",
+          "source": "lopezmoreno2025"
+        },
+        {
+          "year": 2030,
+          "area_ha": 5,
+          "thk_m": 9.6,
+          "scenario": "rcp45",
+          "status": "projection",
+          "source": "lopezmoreno2025",
+          "note": "91 % du volume fondu."
+        },
+        {
+          "year": 2030,
+          "area_ha": 12,
+          "thk_m": 7.8,
+          "scenario": "engage",
+          "status": "projection",
+          "source": "lopezmoreno2025",
+          "note": "72 % du volume fondu."
+        },
+        {
+          "year": 2034,
+          "area_ha": 0,
+          "thk_m": 0,
+          "status": "projection",
+          "source": "lopezmoreno2025"
+        },
+        {
+          "year": 2050,
+          "area_ha": 0,
+          "thk_m": 0,
+          "status": "projection_estimee",
+          "source": "projet"
+        }
+      ]
+    },
+    "oulettes": {
+      "name": {
+        "fr": "Glacier des Oulettes de Gaube",
+        "en": "Oulettes de Gaube Glacier",
+        "es": "Glaciar de Oulettes de Gaube"
+      },
+      "short": "Oulettes",
+      "country": "FR",
+      "peak": {
+        "fr": "Face nord du Vignemale",
+        "en": "Vignemale north face",
+        "es": "Cara norte del Viñamala"
+      },
+      "osm_ways": [
+        179645763,
+        236303687
+      ],
+      "scene": "vignemale",
+      "series": [
+        {
+          "year": 1850,
+          "area_ha": 40,
+          "thk_m": 35,
+          "status": "estimation",
+          "source": "projet",
+          "note": "Part du massif du Vignemale (180 ha en 1850) hors Ossoue (112,6 ha), répartie au prorata des surfaces 1984."
+        },
+        {
+          "year": 1984,
+          "area_ha": 18,
+          "thk_m": 22,
+          "status": "mesure",
+          "source": "rico2017",
+          "note": "Épaisseur : estimation."
+        },
+        {
+          "year": 2008,
+          "area_ha": 13,
+          "status": "mesure",
+          "source": "rico2017"
+        },
+        {
+          "year": 2011,
+          "area_ha": 13,
+          "thk_m": 14,
+          "status": "mesure",
+          "source": "marti2015",
+          "note": "Épaisseur : estimation."
+        },
+        {
+          "year": 2016,
+          "area_ha": 6.19,
+          "thk_m": 10,
+          "status": "mesure",
+          "source": "rico2017",
+          "note": "Épaisseur : estimation."
+        },
+        {
+          "year": 2024,
+          "area_ha": 3,
+          "thk_m": 6,
+          "status": "estimation",
+          "source": "projet",
+          "note": "Aucune mesure publiée depuis 2016 : même rythme relatif que l'Ossoue entre 2016 et 2024 (22/37,2), arrondi."
+        },
+        {
+          "year": 2030,
+          "area_ha": 0,
+          "thk_m": 0,
+          "status": "projection_estimee",
+          "source": "projet"
+        },
+        {
+          "year": 2050,
+          "area_ha": 0,
+          "thk_m": 0,
+          "status": "projection_estimee",
+          "source": "projet"
+        }
+      ]
+    }
+  }
+}

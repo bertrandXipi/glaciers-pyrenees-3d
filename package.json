@@ -1,0 +1,21 @@
+{
+  "name": "glaciers-pyrenees-3d",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Les derniers glaciers des Pyrénées — 3D, 1850 → 2050",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "http-server web -p 8080 -c-1 -g -s",
+    "data": ".venv/bin/python pipeline/fetch.py && .venv/bin/python pipeline/build.py",
+    "test": ".venv/bin/python -m pytest -q tests && node --test tests/*.test.mjs",
+    "videos": "node pipeline/render_videos.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "http-server": "^14.1.1",
+    "playwright-core": "^1.64.1",
+    "three": "^0.187.0"
+  }
+}

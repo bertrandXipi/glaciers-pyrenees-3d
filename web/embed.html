@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le recul des glaciers des Pyrénées — module</title>
+<meta name="description" content="Module à intégrer : le recul d'un glacier des Pyrénées de 1850 à 2050, chiffres sourcés.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root { --bg: #0e1a26; --bg-2: #13212f; --line: rgba(190,215,235,.18); --ink: #eef4f8; --ink-2: #b9c8d4; --ink-3: #93a6b5; --ice: #9fd8ff; --warm: #ffb066; --loss: #ff8466; color-scheme: dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+.w { max-width: 640px; margin: 0 auto; padding: 14px; }
+.top { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+h1 { font: 600 21px/1.15 "Iowan Old Style", Palatino, Georgia, serif; margin: 0; }
+select { background: var(--bg-2); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 7px 8px; min-height: 40px; font: inherit; }
+.fig { position: relative; margin: 12px 0 0; border-radius: 12px; overflow: hidden; aspect-ratio: 4 / 3; background: #1a2b3b; }
+.fig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; transition: opacity .35s; }
+.fig figcaption { position: absolute; left: 10px; bottom: 10px; padding: 3px 9px; border-radius: 99px; background: rgba(8,16,24,.78); font-size: 12px; color: var(--ink-2); }
+.row { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.year { font: 600 40px/1 "Iowan Old Style", Palatino, Georgia, serif; min-width: 3.4ch; font-variant-numeric: tabular-nums; }
+input[type=range] { flex: 1; accent-color: #fff; height: 30px; }
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0 0; }
+.kpis div { background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+dt { font-size: 11.5px; color: var(--ink-3); text-transform: uppercase; letter-spacing: .05em; } dd { margin: 2px 0 0; font: 600 20px/1.15 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.loss dd { color: var(--loss); }
+.st { font-size: 13px; color: var(--ink-2); margin: 10px 0 0; }
+.st .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: #8fe3b0; }
+.st[data-kind=projection] .dot { background: var(--warm); } .st[data-kind=estimation] .dot, .st[data-kind=interp] .dot { background: none; border: 1.5px solid var(--ink-2); }
+.spark { width: 100%; height: auto; margin-top: 8px; } .spark text { fill: var(--ink-3); font-size: 9px; }
+.s-area { fill: rgba(159,216,255,.16); } .s-line { fill: none; stroke: var(--ice); stroke-width: 1.6; } .s-proj { stroke: var(--warm); stroke-dasharray: 3 3; } .s-future { fill: rgba(255,176,102,.07); } .s-now { stroke: #fff; } .d-full { fill: var(--ice); } .d-full.d-proj { fill: var(--warm); } .d-hollow { fill: var(--bg); stroke: var(--ink-2); }
+.foot { font-size: 12px; color: var(--ink-3); margin-top: 8px; } a { color: var(--ice); }
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="top"><h1 id="name">Glacier de l'Aneto</h1><label><span class="vh" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)" id="pick-l">Glacier</span><select id="pick" aria-labelledby="pick-l"></select></label></div>
+  <figure class="fig"><img id="img-a" alt=""><img id="img-b" alt="" style="opacity:0"><figcaption id="cap"></figcaption></figure>
+  <div class="row"><output id="yo" class="year" for="y">2024</output><label for="y" id="y-l" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Année</label><input id="y" type="range" min="1850" max="2050" step="1" value="2024"></div>
+  <dl class="kpis" aria-live="polite"><div><dt id="l-area">Surface</dt><dd id="area">—</dd></div><div class="loss"><dt id="l-loss">depuis 1850</dt><dd id="loss">—</dd></div><div><dt id="l-thk">Épaisseur</dt><dd id="thk">—</dd></div></dl>
+  <p class="st" id="st"><span class="dot" aria-hidden="true"></span><span id="st-t"></span></p>
+  <div id="spark"></div>
+  <p class="foot" id="foot"></p>
+</div>
+<script type="module" src="build/embed.js"></script>
+</body>
+</html>
